@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set Token</title>
+</head>
+<body>
+    <h1>Setting Token...</h1>
+    <script>
+        // Set the valid token in localStorage
+        const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU4NTU3MDAwLCJpYXQiOjE3NTg1NTUyMDAsImp0aSI6IjE3MzQ1YjRlNjcwZDQ0ZjQ5YTRlNjk0YWQyMDcxMDEzIiwidXNlcl9pZCI6IjE5In0.C4e5l3_KVX1iuZEnMCzHD4Bf30fEfj0D-bP_Th-Hee8';
+        localStorage.setItem('access_token', token);
+        localStorage.setItem('refresh_token', token); // Using same token for simplicity
+        
+        document.body.innerHTML = '<h1>Token set successfully!</h1><p>You can now close this tab and refresh your main application.</p>';
+        
+        // Auto redirect to main app after 2 seconds
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 2000);
+    </script>
+</body>
+</html>

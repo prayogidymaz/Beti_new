@@ -1,0 +1,16 @@
+{
+  "name": "beti-websocket-server",
+  "version": "1.0.0",
+  "description": "Test WebSocket server for BETI notification system",
+  "main": "ws-server.js",
+  "scripts": {
+    "start": "node ws-server.js",
+    "dev": "node ws-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "keywords": ["websocket", "notifications", "test"],
+  "author": "BETI Team",
+  "license": "MIT"
+}
