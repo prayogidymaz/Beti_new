@@ -44,7 +44,7 @@ api.interceptors.request.use(
     
     return config;
   },
-  (error) => {
+  (error: unknown) => {
     return Promise.reject(error);
   }
 );
@@ -271,7 +271,7 @@ export const loginUser = async (credentials: { username: string; password: strin
     
     return response.data;
   } catch (error: any) {
-    throw new Error(error.response?.data?.detail || 'Login failed');
+    throw new Error((error as any)?.response?.data?.detail || 'Login failed');
   }
 };
 
@@ -368,7 +368,7 @@ export const createJastipRequest = async (data: Omit<JastipRequest, 'id' | 'user
     const response = await api.post('/api/jastip/', data);
     return response.data;
   } catch (error: any) {
-    throw new Error(error.response?.data?.detail || 'Failed to create jastip request');
+    throw new Error((error as any)?.response?.data?.detail || 'Failed to create jastip request');
   }
 };
 
@@ -472,7 +472,7 @@ export const createOrder = async (orderData: CreateOrderData): Promise<PaymentRe
       status: backendResponse.order?.status || 'pending'
     };
   } catch (error: any) {
-    throw new Error(error.response?.data?.detail || 'Failed to create order');
+    throw new Error((error as any)?.response?.data?.detail || 'Failed to create order');
   }
 };
 
@@ -487,16 +487,16 @@ export const createPaymentTransaction = async (payload: { order_id: number; ref?
     return response.data; // akan ada { message, invoice, order }
   } catch (error: any) {
     console.error('❌ Payment transaction error:', error);
-    console.error('❌ Error response:', error.response?.data);
-    console.error('❌ Error status:', error.response?.status);
-    console.error('❌ Error headers:', error.response?.headers);
+    console.error('❌ Error response:', (error as any)?.response?.data);
+    console.error('❌ Error status:', (error as any)?.response?.status);
+    console.error('❌ Error headers:', (error as any)?.response?.headers);
     
     const errMsg = 
-      error.response?.data?.detail || 
-      error.response?.data?.error || 
-      error.response?.data?.message || 
-      JSON.stringify(error.response?.data) || 
-      error.message || 
+      (error as any)?.response?.data?.detail || 
+      (error as any)?.response?.data?.error || 
+      (error as any)?.response?.data?.message || 
+      JSON.stringify((error as any)?.response?.data) || 
+      (error as any)?.message || 
       'Gagal membuat pembayaran manual';
     throw new Error(errMsg);
   }
@@ -567,8 +567,8 @@ export const fetchInvoiceDetails = async (invoiceId: string): Promise<InvoiceDat
     };
   } catch (error: any) {
     console.error('❌ Error fetching invoice details:', error);
-    console.error('❌ Error response:', error.response?.data);
-    console.error('❌ Error status:', error.response?.status);
+    console.error('❌ Error response:', (error as any)?.response?.data);
+    console.error('❌ Error status:', (error as any)?.response?.status);
 
     // Fallback: build invoice data from localStorage currentOrder if backend is unavailable
     try {
@@ -607,10 +607,10 @@ export const fetchInvoiceDetails = async (invoiceId: string): Promise<InvoiceDat
     }
 
     const errMsg =
-      error.response?.data?.detail ||
-      error.response?.data?.error ||
-      error.response?.data?.message ||
-      error.message ||
+      (error as any)?.response?.data?.detail ||
+      (error as any)?.response?.data?.error ||
+      (error as any)?.response?.data?.message ||
+      (error as any)?.message ||
       'Gagal memuat detail invoice';
     throw new Error(errMsg);
   }
